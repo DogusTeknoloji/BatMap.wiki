@@ -3,7 +3,7 @@
 **🦇 BatMap** is a convention-based, fast object mapper. Developed mainly to convert between Entity Framework Entities and DTOs.
 
 ### Resources
-* [Map configuration](./MapConfiguration)
+* [Map configuration](./Map-configuration)
 * [Registration of types](./Registration)
 * [Mapping objects](./Mapping)
 * [Projecting Queryable and Enumerable](./Projection)
