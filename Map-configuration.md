@@ -19,7 +19,7 @@ MapConfiguration has 3 constructor parameters in total, we can call them options
 * **expressionProvider:** (*default: default instance of ExpressionProvider*) IExpressionProvider interface is responsible for creating MemberBindingExpression for given two property. You can inject your own implementation or a class inheriting from ExpressionProvider class.
 
 ## Mapper - Static API
-For easier use, there is a static class **Mapper** with a default instance of **MapConfiguration**.
+For easier use, there is a static class called **Mapper** with an internal instance of **MapConfiguration**.
 ```csharp
 new MapConfiguration(DynamicMapping.MapAndCache)
 ```
