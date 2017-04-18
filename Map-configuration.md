@@ -20,6 +20,7 @@ MapConfiguration has 3 constructor parameters in total, we can call them options
 
 ## Mapper - Static API
 For easier use, there is a static class called **Mapper** with an internal instance of **MapConfiguration**.
+Mapper class has most of the ability of MapConfiguraiton.
 ```csharp
 new MapConfiguration(DynamicMapping.MapAndCache)
 ```
