@@ -5,7 +5,7 @@
 ### Resources
 
 * [Map configuration](./Map-configuration)
-* [Registration of types](./Registration)
+* [Registering types](./Registration)
 * [Mapping objects](./Mapping)
 * [Projecting Queryable and Enumerable](./Projection)
 * [Installing](./Installing)
