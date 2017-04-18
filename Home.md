@@ -8,7 +8,6 @@
 * [Registering types](./Registration)
 * [Mapping objects](./Mapping)
 * [Projecting Queryable and Enumerable](./Projection)
-* [Installing](./Installing)
 
 ### Translations
 * [Türkçe](./Giri%C5%9F)
