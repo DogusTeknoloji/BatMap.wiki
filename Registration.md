@@ -55,3 +55,6 @@ public IMapDefinition<TIn, TOut> GetMapDefinition<TIn, TOut>()
 ```csharp
 public IMapDefinition<TIn, TOut> GenerateMapDefinition<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 ```
+
+## Static API
+Mapper static class has all of the method above except, **GetMapDefinition** and **GenerateMapDefinition**.
