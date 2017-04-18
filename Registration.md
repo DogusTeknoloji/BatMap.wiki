@@ -57,4 +57,4 @@ public IMapDefinition<TIn, TOut> GenerateMapDefinition<TIn, TOut>(Action<MapBuil
 ```
 
 ## Static API
-Mapper static class has all of the methods above except, **GetMapDefinition** and **GenerateMapDefinition**.
+Mapper static class has all of the methods above except **GetMapDefinition** and **GenerateMapDefinition**.
