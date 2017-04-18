@@ -1,4 +1,3 @@
-## Instance API
 MapConfiguration is the main class of BatMap, we will use it for registering, mapping and projection.
 
 MapConfiguration has 3 constructor parameters, we can call them options:
