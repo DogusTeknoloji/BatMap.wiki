@@ -1,6 +1,6 @@
 ### English
 * [Home](./Home)
-* [Map Configuration](./Map Configuration)
+* [Map configuration](./MapConfiguration)
 * [Registration](./Registration)
 * [Mapping](./Mapping)
 * [Projection](./Projection)
