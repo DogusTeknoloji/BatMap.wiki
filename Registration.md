@@ -51,7 +51,7 @@ var dtoQuery2 = query.ProjectTo<CustomerDTO>(); // Detail won't be included
 public IMapDefinition<TIn, TOut> GetMapDefinition<TIn, TOut>()
 ```
 ***
-* We can force **BatMap** to create a MapDefinition for us. This method does not have side effects (i.e. like GetMapDefinition method's registering a mapping dynamically).
+* We can force **BatMap** to create a MapDefinition for us. This method does not have side effects (like GetMapDefinition method's registering a mapping dynamically).
 ```csharp
 public IMapDefinition<TIn, TOut> GenerateMapDefinition<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 ```
