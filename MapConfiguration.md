@@ -1,0 +1,13 @@
+## Instance API
+MapConfiguration is the main class of BatMap, we will use it for registering, mapping and projection.
+
+MapConfiguration has 3 constructor parameters, we can call them options:
+
+* **dynamicMapping:** When MapConfiguration encounter with an un-registered type, it checks this option.
+  * **NotAllowed** (*default*): Throws an InvalidOperationException
+  * **Map**: Maps the object but does not cache generated MapDefinition
+  * **MapAndCache**: Maps the object and caches the generated MapDefinition, so next Map will be faster for same types
+
+* **preserveReferences:** (*default: false*) Default behavior for reference preserving. **preserveReferences** is used to overcome circular dependencies in types. All Map methods also has this option, but as nullable, when that parameter is null, this default value will be used. When enabled, slightly different Map code is executed, which checks an internal cache first whenever an instance must be created. When object is not available from cache, it creates new instance and caches it.
+
+* **expressionProvider:** (*default: default instance of ExpressionProvider*) IExpressionProvider interface is responsible for creating MemberBindingExpression for given two property. You can inject your own implementation or a class inheriting from ExpressionProvider class.
