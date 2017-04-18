@@ -47,3 +47,12 @@ var customerDtoDict = config.Map<int, Customer, int, CustomerDTO>(customerDict);
 // This will work too. Keys will also be mapped when necessary
 var customerDtoDict = config.Map<Customer, int, CustomerDTO, int>(customerDict);
 ```
+
+## Static API
+Mapper static class has all of the above methods with only one difference:
+```csharp
+public static IEnumerable<TOut> Map<TIn, TOut>(this IEnumerable<TIn> source, bool? preserveReferences = null)
+
+customers.Map<Customer, CustomerDTO>();
+```
+It has an extension method for IEnumerable 💯 
