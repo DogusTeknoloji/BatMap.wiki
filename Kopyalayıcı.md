@@ -1,4 +1,4 @@
-MapConfiguration is the main class of BatMap, we will use it for registering, mapping and projection.
+**MapConfiguration**, **BatMap** projesinin en önemli sınıfı; kayıt, kopyalama ve yansıtma işlemleri için hep bu sınıfı kullanacağız.
 ```csharp
 public MapConfiguration(DynamicMapping dynamicMapping = DynamicMapping.NotAllowed, 
                         bool preserveReferences = false)
@@ -7,26 +7,26 @@ public MapConfiguration(IExpressionProvider expressionProvider,
                         DynamicMapping dynamicMapping = DynamicMapping.NotAllowed, 
                         bool preserveReferences = false)
 ```
-MapConfiguration has 3 constructor parameters in total, we can call them options:
+**MapConfiguration**'a yapıcı metodları aracılığıyla 3 adet parametre verebiliriz, bunlara ayarlar diyebiliriz.
 
-* **dynamicMapping:** When MapConfiguration encounter with an un-registered type, it checks this option.
-  * **NotAllowed** (*default*): Throws an InvalidOperationException
-  * **Map**: Maps the object but does not cache generated MapDefinition
-  * **MapAndCache**: Maps the object and caches the generated MapDefinition, so next Map will be faster for same types
+* **dynamicMapping:** **MapConfiguration** kayıt edilmemiş bir tip ikilisiyle karşılaştığında bu ayara bakar.
+  * **NotAllowed** (*varsayılan*): **InvalidOperationException** hatası fırlatır
+  * **Map**: Kopyalama işlemi için gerekli **MapDefinition**'ı üretir, ancak önbelleğe almaz
+  * **MapAndCache**:  Kopyalama işlemi için gerekli **MapDefinition**'ı üretir ve önbelleğe alır, böylece aynı tip ikilisi için sonraki kopyalamalar daha hızlı olur
 
-* **preserveReferences:** (*default: false*) Default behavior for reference preserving. **preserveReferences** is used to overcome circular dependencies in types. All Map methods also has this option, but as nullable, when that parameter is null, this default value will be used. When enabled, slightly different Map code is executed, which checks an internal cache first whenever an instance must be created. When object is not available from cache, it creates new instance and caches it.
+* **preserveReferences:** (*varsayılan: false*) Referans koruma için varsayılan ayar. **preserveReferences** çevrimsel bağlılıkları (circular dependencies) aşmak için kullanılır. Tüm Map metodları bu ayara sahiptir, ancak boş geçilebilir, eğer boş geçilirse bu varsayılan değer kullanılır. Aktifi olduğunda biraz farklı bir kopyalama kodu çalışır, yeni bir obje kopyalanacağı zaman öncelikle önbelleğe bakar. Eğer önbellekte yoksa yeni bir örnek oluşturup bunu önbelleğe alır.
 
-* **expressionProvider:** (*default: default instance of ExpressionProvider*) IExpressionProvider interface is responsible for creating MemberBindingExpression for given two property. You can inject your own implementation or a class inheriting from ExpressionProvider class.
+* **expressionProvider:** (*varsayılan: ExpressionProvider'ın tekil örneği (instance)*) **IExpressionProvider** arayüzü verilen iki üye için **MemberBindingExpression** üretmekten sorumludur. Kendi  You can inject your own uyarlamanızı ya da **ExpressionProvider** sınıfından türeyen örneğinizi enjekte edebilirsiniz.
 
-## Mapper - Static API
-For easier use, there is a static class called **Mapper** with an internal instance of **MapConfiguration**.
-Mapper class has most of the ability of MapConfiguration.
+## Mapper - Statik API
+Kolay kullanım için **Mapper** isimli, arka planda bir **MapConfiguration** örneği kullanan statik bir sınıf bulunur.
+**Mapper** sınıfı **MapConfiguration** çoğu özelliğini barındırır. Bu sınıfın kullandığı **MapConfiguration** aşağıdaki gibi oluşturulur:
 ```csharp
 new MapConfiguration(DynamicMapping.MapAndCache)
 ```
-So, static API has these options;
+Böylece statik API aşağıdaki ayarlara sahip olur:
 * *dynamicMapping = DynamicMapping.MapAndCache*
 * *preserveReferences = false*
-* *expressionProvider = ExpressionProvider's default instance*
+* *expressionProvider = ExpressionProvider's tekil örneği*
 
 ⏭ [Kayıt](./Kayıt)
