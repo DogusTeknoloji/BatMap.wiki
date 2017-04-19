@@ -35,7 +35,7 @@ config.RegisterMap<Customer, CustomerDTO>((c, mc) => new CustomerDTO {
     Detail = mc.Map<CustomerDetail, CustomerDetailDTO>(c.Detail)
 });
 ```
-**mc**, **MapContext** örneğidir. İlişki alanlarını kopyalayan manuel kodu da verebiliriz (örneği "Detail" için) ya da **MapContext** kullanabiliriz. **MapContext** kullandığımızda, **BatMap** ilişkili alanları çalışma zamanı [sorgu yansıtma](./Yansıtma) yaparken koddan çıkarabilir.
+**mc**, **MapContext** örneğidir. İlişki alanlarını kopyalayan manuel kodu da verebiliriz (örneğin "Detail" için) ya da **MapContext** kullanabiliriz. **MapContext** kullandığımızda, **BatMap** ilişkili alanları çalışma zamanı [sorgu yansıtma](./Yansıtma) yaparken koddan çıkarabilir.
 
 *i.e. Diyelim ki bir IQueryable\<Customer\> sorgumuz var ve bunu IQueryable\<CustomerDTO\> sorgusuna çevirmek istiyoruz. **BatMap** öncelikle sorgumuzdaki dahil edilmiş ilişkili alanları kontrol eder (varsayılan olarak) ve dahil olanlar için sorguyu genişletir. Bu özelliğin çalışabilmesi için **MapContext** metodlarını kullanmalıyız:*
 ```csharp
