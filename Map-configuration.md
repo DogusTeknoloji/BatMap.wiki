@@ -10,7 +10,7 @@ public MapConfiguration(IExpressionProvider expressionProvider,
 MapConfiguration has 3 constructor parameters in total, we can call them options:
 
 * **dynamicMapping:** When **MapConfiguration** encounter with an un-registered type, it checks this option.
-  * **NotAllowed** (*default*): Throws an InvalidOperationException
+  * **NotAllowed** (*default*): Throws an **InvalidOperationException**
   * **Map**: Maps the object but does not cache generated **MapDefinition**
   * **MapAndCache**: Maps the object and caches the generated **MapDefinition**, so next Map will be faster for same types
 
