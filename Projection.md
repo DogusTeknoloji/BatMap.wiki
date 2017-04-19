@@ -45,7 +45,7 @@ _projector = config.GetProjector<Order, OrderDTO>(false);
 var dtoQuery = query.Select(_projector);
 ```
 ***
-* We get projector with explicitly included navigations using expressions.
+* We can get projector with explicitly included navigations using expressions.
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(params Expression<Func<TIn, object>>[] includes)
 
@@ -54,7 +54,7 @@ _projector = config.GetProjector<Order, OrderDTO>(query, o => o.OrderDetails.Sel
 var dtoQuery = query.Select(_projector);
 ```
 ***
-* We get projector with explicitly included navigations using **IncludePath**s.
+* We can get projector with explicitly included navigations using **IncludePath**s.
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(params IncludePath[] includes)
 
