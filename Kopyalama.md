@@ -8,53 +8,53 @@ public TOut Map<TIn, TOut>(TIn inObj, bool? preserveReferences = null)
 var customerDto = config.Map<Customer, CustomerDTO>(customer, true);
 ```
 ***
-* We can let **BatMap** to get the type for *inObj*.
+* **BatMap**'in tip bilgisini *inObj*'den almasını sağlayabiliriz.
 ```csharp
 public TOut Map<TOut>(object inObj, bool? preserveReferences = null)
 
 var customerDto = config.Map<CustomerDTO>(customer);
 ```
 ***
-* We can let **BatMap** figure out the target type. This method requires at least one registration for *inObj*'s type.
+* **BatMap**'in hedef tipi otomatik bulmasını sağlayabiliriz. Bu metod *inObj*'nin tipi için en az bir kayıt yapılmış olmasını gerektirir.
 ```csharp
 public object Map(object inObj, bool? preserveReferences = null)
 
-// BatMap will use the first match from registered mappings for inObj's type
+// BatMap kayıtlardan inObj'nin tipi için yapılmış ilkini kullanır
 var customerDto = config.Map(customer);
 ```
 ***
-* We can explicitly tell BatMap the destination type. This method is useful when we can't use generic versions.
+* **BatMap**'e hedef tipi açık olarak söyleyebiliriz. Bu metod tip parametreli metodları kullanamadığımız zamanlar için kullanışlıdır.
 ```csharp
 public object Map(object inObj, Type outType, bool? preserveReferences = null)
 
 var customerDto = (CustomerDTO) config.Map(customer, typeof(CustomerDTO));
 ```
 ***
-* We can Map whole IEnumerable<TIn>. This method will be faster than calling Map for each item in a loop. Because internally **BatMap** will get the MapDefinition for given types only once ⚡️
+* Tüm IEnumerable<TIn>'ı kopyalayabiliriz. Bu metod her bir nesne için tek tek kopyalama işlemi yapmaktan daha hızlı çalışacaktır, çünkü **BatMap** arka planda **MapDefinition** bilgisini sadece bir kez isteyecektir ⚡️
 ```csharp
 public IEnumerable<TOut> Map<TIn, TOut>(IEnumerable<TIn> source, bool? preserveReferences = null)
 
 var customerDtos = config.Map<Customer, CustomerDTO>(customers); 
 ```
 ***
-* Like we did with IEnumerable<TIn>, we can do the same for dictionaries too.
+* IEnumerable<TIn> gibi bu kopyalama işlemini sözlükler (Dictionary) için de yapabiliriz.
 ```csharp
 public Dictionary<TOutKey, TOutValue> Map<TInKey, TInValue, TOutKey, TOutValue>(
     IDictionary<TInKey, TInValue> source, bool? preserveReferences = null)
 
-// Customer will be mapped to CustomerDTO
+// Customer nesnesi CustomerDTO nesnesine çevirilecek
 var customerDtoDict = config.Map<int, Customer, int, CustomerDTO>(customerDict);
-// This will work too. Keys will also be mapped when necessary
+// Bu da çalışır. Anahtar değerler de gerektiğinde kopyalanır
 var customerDtoDict = config.Map<Customer, int, CustomerDTO, int>(customerDict);
 ```
 
 ## Static API
-Mapper static class has all of the above methods with only one difference:
+**Mapper** statik sınıfı yukarıdaki metodların hepsine sahiptir, sadece tek bir farklılıkla.:
 ```csharp
 public static IEnumerable<TOut> Map<TIn, TOut>(this IEnumerable<TIn> source, bool? preserveReferences = null)
 
 customers.Map<Customer, CustomerDTO>();
 ```
-It has an extension method for IEnumerable 💯 
+IEnumerable için genişleme metodu (extension method) kullanır 💯 
 
 ⏩ [Yansıtma](./Yansıtma)
