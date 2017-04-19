@@ -1,7 +1,7 @@
 ### Here we can see the ways to register mappings or getting map definitions.
 *Note 1: All registrations are one-directional. If you want to be able to Map a DTO back to Entity, you must register exclusively.*
 
-*Note 2: All **RegisterMap** methods override existing registrations for same types-if any.*
+*Note 2: All **RegisterMap** methods override existing registrations for same types -if exists.*
 ***
 * We can call non-generic method to register type mappings. We can't intercept code-generation with this method.
 ```csharp
