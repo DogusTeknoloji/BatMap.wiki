@@ -74,4 +74,4 @@ public static IQueryable<TOut> ProjectTo<TIn, TOut>(this IQueryable<TIn> query, 
 public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable query, params IncludePath[] includes)
 ```
 
-⏭ [Nasıl çalışır?](http://www.umutozel.com/batmap-yeni-bir-mapper-daha)
+⏭ [🦇Nasıl çalışır?🦇](http://www.umutozel.com/batmap-yeni-bir-mapper-daha)
