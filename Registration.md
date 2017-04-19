@@ -1,7 +1,7 @@
 ### Here we can see the ways to register mappings or getting map definitions.
 *Note 1: All registrations are one-directional. If you want to be able to Map a DTO back to Entity, you must register exclusively.*
 
-*Note 2: All RegisterMap methods override existing registrations-if any.*
+*Note 2: All **RegisterMap** methods override existing registrations-if any.*
 ***
 * We can call non-generic method to register type mappings. We can't intercept code-generation with this method.
 ```csharp
@@ -35,9 +35,9 @@ config.RegisterMap<Customer, CustomerDTO>((c, mc) => new CustomerDTO {
     Detail = mc.Map<CustomerDetail, CustomerDetailDTO>(c.Detail)
 });
 ```
-**mc** is MapContext object. We can manually map navigation properties (like "Detail") or we can use MapContext. When we use MapContext, **BatMap** can exclude those navigations from [query projections](./Projection) at runtime.
+**mc** is **MapContext** object. We can manually map navigation properties (like "Detail") or we can use **MapContext**. When we use **MapContext**, **BatMap** can exclude those navigations from [query projections](./Projection) at runtime.
 
-*i.e. Let's say we have an IQueryable<Customer> and we convert it to IQueryable<CustomerDTO>. **BatMap** checks this query's included navigation properties (by default) and only expands those properties. For this feature to work, we must use MapContext methods:*
+*i.e. Let's say we have an IQueryable<Customer> and we convert it to IQueryable<CustomerDTO>. **BatMap** checks this query's included navigation properties (by default) and only expands those properties. For this feature to work, we must use **MapContext** methods:*
 ```csharp
 var query1 = context.Customers.Include(c => c.Detail);
 var dtoQuery1 = query.ProjectTo<CustomerDTO>(); // Detail will be included
@@ -46,12 +46,12 @@ var query2 = context.Customers;
 var dtoQuery2 = query.ProjectTo<CustomerDTO>(); // Detail won't be included
 ```
 ***
-* We can ask for a MapDefinition. When requested mapping is not registered yet, it checks [MapConfiguration](./Map-configuration)'s **dynamicMapping** option, and behave accordingly.
+* We can ask for a **MapDefinition**. When requested mapping is not registered yet, it checks [MapConfiguration](./Map-configuration)'s **dynamicMapping** option, and behave accordingly.
 ```csharp
 public IMapDefinition<TIn, TOut> GetMapDefinition<TIn, TOut>()
 ```
 ***
-* We can force **BatMap** to create a MapDefinition for us. This method does not have side effects (like GetMapDefinition method's registering a mapping dynamically).
+* We can force **BatMap** to create a **MapDefinition** for us. This method does not have side effects (like **GetMapDefinition** method's registering a mapping dynamically).
 ```csharp
 public IMapDefinition<TIn, TOut> GenerateMapDefinition<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 ```
