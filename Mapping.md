@@ -57,4 +57,4 @@ customers.Map<Customer, CustomerDTO>();
 ```
 It has an extension method for IEnumerable 💯 
 
-[Projection](./Projection) ⏭
+⏭ [Projection](./Projection)
