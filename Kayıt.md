@@ -46,7 +46,7 @@ var query2 = context.Customers;
 var dtoQuery2 = query.ProjectTo<CustomerDTO>(); // Detail won't be included
 ```
 ***
-* Bir **MapDefinition** isteyebiliriz. Eğer bu tipler için kayıt henüz oluşturulmamışsa, [MapConfiguration](./Map-configuration)'ın **dynamicMapping** ayarı kontrol edilir ve buna göre davranır.
+* Bir **MapDefinition** isteyebiliriz. Eğer bu tipler için kayıt henüz oluşturulmamışsa, [MapConfiguration](./Map-configuration)'ın **dynamicMapping** ayarı kontrol eder ve buna göre davranır.
 ```csharp
 public IMapDefinition<TIn, TOut> GetMapDefinition<TIn, TOut>()
 ```
