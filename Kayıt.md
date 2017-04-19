@@ -57,6 +57,6 @@ public IMapDefinition<TIn, TOut> GenerateMapDefinition<TIn, TOut>(Action<MapBuil
 ```
 
 ## Statik API
-Mapper statik sınıfı yukarıdaki metodlardan **GetMapDefinition** ve **GenerateMapDefinition** haricindeki hepsine sahiptir.
+Mapper statik sınıfı yukarıdaki metodlardan **GetMapDefinition** ve **GenerateMapDefinition** haricinde hepsine sahiptir.
 
 ⏭ [Kopyalama](./Kopyalama)
