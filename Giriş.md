@@ -9,5 +9,5 @@
 * [Queryable ve Enumerable yansıtma (projection)](./Yansıtma)
 * [🦇Nasıl çalışır?🦇](http://www.umutozel.com/batmap-yeni-bir-mapper-daha)
 
-### Çeviri
+### Çeviriler
 * [English](./Home)
