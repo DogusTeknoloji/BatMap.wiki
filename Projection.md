@@ -26,6 +26,7 @@ config.ProjectTo<Order, OrderDTO>(query, o => o.OrderDetails.Select(od => od.Pro
 **IncludePath** is a really simple class, it holds the included member and the children **IncludePath**s for that member. This structure can be visualized as:
 
 ![Include Path](https://image.ibb.co/k1wty5/Include_Path.png)
+
 ```csharp
 public IQueryable<TOut> ProjectTo<TOut>(IQueryable query, params IncludePath[] includes)
 
@@ -33,7 +34,7 @@ public IQueryable<TOut> ProjectTo<TOut>(IQueryable query, params IncludePath[] i
 config.ProjectTo<OrderDTO>(query, new IncludePath("OrderDetails", new List<IncludePath> { new IncludePath("Product") }));
 ```
 ***
-* If your query projection code will be called too many times and you're worried that visiting the query with every call will cause a performance loss (probably won't be), we have just the thing. You can create your projection expressions without a query and cache for later use (**BatMap** also uses these methods internally).
+* If your query projection code will be called too many times and you're worried that visiting the query with every call will cause a performance loss (probably won't), we have just the thing. You can create your projection expressions without a query and cache for later use (**BatMap** also uses these methods internally).
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(bool includeNavigations = true)
 
@@ -65,7 +66,7 @@ var dtoQuery = query.Select(_projector);
 ```
 
 ## Static API
-Mapper static class has only ProjectTo methods from above and they are all extension methods 💯
+Mapper static class has only **ProjectTo** methods from above and they are all extension methods 💯
 ```csharp
 public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable query, bool checkIncludes = true)
 
