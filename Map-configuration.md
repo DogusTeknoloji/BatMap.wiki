@@ -28,3 +28,5 @@ So, static API has these options;
 * *dynamicMapping = DynamicMapping.MapAndCache*
 * *preserveReferences = false*
 * *expressionProvider = ExpressionProvider's default instance*
+
+[Registration](./Registration) ⏭
