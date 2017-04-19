@@ -12,3 +12,4 @@
 * [Kayıt](./Kayıt)
 * [Kopyalama](./Kopyalama)
 * [Yansıtma (Projection)](./Yansıtma)
+* [Nasıl çalışır?](http://www.umutozel.com/batmap-yeni-bir-mapper-daha)
