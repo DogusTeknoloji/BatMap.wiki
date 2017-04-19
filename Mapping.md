@@ -56,3 +56,5 @@ public static IEnumerable<TOut> Map<TIn, TOut>(this IEnumerable<TIn> source, boo
 customers.Map<Customer, CustomerDTO>();
 ```
 It has an extension method for IEnumerable 💯 
+
+[Projection](./Projection) ⏭
