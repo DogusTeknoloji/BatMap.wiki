@@ -29,4 +29,4 @@ So, static API has these options;
 * *preserveReferences = false*
 * *expressionProvider = ExpressionProvider's default instance*
 
-[Registration](./Registration) ⏭
+⏭ [Registration](./Registration)
