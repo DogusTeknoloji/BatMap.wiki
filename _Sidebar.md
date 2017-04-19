@@ -8,7 +8,7 @@
 ***
 ### Türkçe
 * [Giriş](./Giriş)
-* [Kopyalayıcı](./Kopyalayıcı)
+* [Kopyalayıcı ayarları](./Kopyalayıcı)
 * [Kayıt](./Kayıt)
 * [Kopyalama](./Kopyalama)
 * [Yansıtma (Projection)](./Yansıtma)
