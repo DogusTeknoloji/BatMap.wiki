@@ -8,7 +8,7 @@ public TOut Map<TIn, TOut>(TIn inObj, bool? preserveReferences = null)
 var customerDto = config.Map<Customer, CustomerDTO>(customer, true);
 ```
 ***
-* We can let **BatMap** to get the type for *inObj*.
+* We can let **BatMap** to get the type of *inObj*.
 ```csharp
 public TOut Map<TOut>(object inObj, bool? preserveReferences = null)
 
@@ -23,14 +23,14 @@ public object Map(object inObj, bool? preserveReferences = null)
 var customerDto = config.Map(customer);
 ```
 ***
-* We can explicitly tell BatMap the destination type. This method is useful when we can't use generic versions.
+* We can explicitly tell **BatMap** the destination type. This method is useful when we can't use generic versions.
 ```csharp
 public object Map(object inObj, Type outType, bool? preserveReferences = null)
 
 var customerDto = (CustomerDTO) config.Map(customer, typeof(CustomerDTO));
 ```
 ***
-* We can Map whole IEnumerable<TIn>. This method will be faster than calling Map for each item in a loop. Because internally **BatMap** will get the MapDefinition for given types only once ⚡️
+* We can Map whole IEnumerable\<TIn\>. This method will be faster than calling Map for each item in a loop. Because internally **BatMap** will get the **MapDefinition** for given types only once ⚡️
 ```csharp
 public IEnumerable<TOut> Map<TIn, TOut>(IEnumerable<TIn> source, bool? preserveReferences = null)
 
@@ -49,12 +49,12 @@ var customerDtoDict = config.Map<Customer, int, CustomerDTO, int>(customerDict);
 ```
 
 ## Static API
-Mapper static class has all of the above methods with only one difference:
+**Mapper** static class has all of the above methods with only one difference:
 ```csharp
 public static IEnumerable<TOut> Map<TIn, TOut>(this IEnumerable<TIn> source, bool? preserveReferences = null)
 
 customers.Map<Customer, CustomerDTO>();
 ```
-It has an extension method for IEnumerable 💯 
+It defines Map method as an extension method for IEnumerable\<TIn\> 💯 
 
 ⏩ [Projection](./Projection)
