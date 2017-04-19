@@ -1,10 +1,10 @@
-### Here we can see the ways of mapping objects.
+### İşte kopyalama için kullanabileceğimiz yöntemler.
 ***
-* We can call Map with two generic parameters. We can override **MapConfiguration**'s default option with **preserveReferences**.
+* Map metodunu iki tip parametresi ile çağırabiliriz. **MapConfiguration**'ın varsayılan **preserveReferences** ayarını da burada ezebiliriz.
 ```csharp
 public TOut Map<TIn, TOut>(TIn inObj, bool? preserveReferences = null)
 
-// preserve references for this mapping, even when MapConfiguration's preserveReferences is false
+// bu kopyalama için referansları koruyoruz, MapConfiguration için bu ayar kapalı (false) olsa bile
 var customerDto = config.Map<Customer, CustomerDTO>(customer, true);
 ```
 ***
