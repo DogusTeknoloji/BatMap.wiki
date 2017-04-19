@@ -1,35 +1,35 @@
-Projection is getting a definitive expression to convert one object to another. We will use it to call **IQueryable**'s **Select** method. That means we need to drop our **MapContext** parameter, get real mapping codes for **MapContext** calls and inject those codes to expression.
+Yansıtma işlemi, tamamen hazır bir kopyalama kodu ile bir nesneyi bir diğerine kopyalar. Bu ifadeyi **IQueryable**'ın **Select** metodunu çağırırken parametre olarak kullanacağız. Yani bizim kopyalama kodlarımızda bulunan **MapContext** parametrelerinin çıkarılması ve yerlerine gerçek kopyalama kodlarının yerleştirilmesi gerekiyor.
 
-**BatMap** does this for us, but if you register with custom expression, your expression must use **MapContext** methods (*Map* and *MapToList*) for navigation members to let **BatMap** decide whether to include that navigation and replace the call with an expression. Having said that, you may want to map manually the navigations which you want to include no matter what (even query is not expanded with that).
+**BatMap** bizim için bu işi yapıyor, ancak kayıt işlemini özel bir ifade ile yaptıysanız, kodunuzda ilişkileri kopyalamak için **MapContext** metodlarını (*Map* ve *MapToList*) kullanmanız gerekiyor. Böylece **BatMap** sorguyu yansıtırken hangi ilişkileri dahil edeceğine ve bunlar için gerekli kopyalama kodlarını koyacağına karar verebilsin. Bunu söylemişken, ne olursa olsun (ilişki sorguda dahil edilmemiş dahi olsa) bu ilişkinin kopyalanmasını istiyorsanız manuel kopyalama yapabilirsiniz.
 
-## Here we can see the ways to project a query.
-* You can let **BatMap** decide which navigation members to include in mapping.
+## İşte sorgu yansıtmasında kullanabileceğimiz yöntemler.
+* **BatMap**'in hangi ilişkilerin sorguya dahil edildiğini tespit etmesini sağlayabilirsiniz.
 ```csharp
 public IQueryable<TOut> ProjectTo<TOut>(IQueryable query, bool checkIncludes = true)
 
-// when you pass false for checkIncludes, BatMap will include every navigation. 
-// be careful, this might end with StackOverflowException..
-// (if you have two-way navigations anywhere -like Order.OrderDetails and OrderDetail.Order).
+// checkIncludes için false değeri geçtiğinizde, BatMap tüm ilişkileri yansıtacaktır. 
+// dikkatli olun, bu bir StackOverflowException hatasına sebep olabilir..
+// (eğer bir yerlerde iki-yönlü ilişkiniz varsa -Order.OrderDetails ve OrderDetail.Order gibi).
 config.ProjectTo<CustomerDTO>(context.Customers, false);
 ```
 ***
-* You can tell **BatMap** which navigation members to include exclusively.
+* **BatMap**'e hangi ilişkileri dahil etmesini istediğinizi söyleyebilirsiniz.
 ```csharp
 public IQueryable<TOut> ProjectTo<TIn, TOut>(IQueryable<TIn> query, params Expression<Func<TIn, object>>[] includes)
 
-// this code will include OrderDetails, Product and Supplier in mapping expression.
+// bu kod sadece OrderDetails, Product ve Supplier ilişkilerini yansıtacaktır.
 config.ProjectTo<Order, OrderDTO>(query, o => o.OrderDetails.Select(od => od.Product.Supplier));
 ```
 ***
-* You can use **IncludePath** class to define included navigations. It might be useful when dynamically building includes for queries.
+* **IncludePath** kullanarak hangi ilişkileri dahil etmek istediğinizi söyleyebilirsiniz. Sorgulara dahil edilecek ilişkilere dinamik karar verdiğini durumlar için kullanışlı olacaktır.
 
-**IncludePath** is a really simple class, it holds the included member and the children **IncludePath**s for that member. This structure can be visualized as:
+**IncludePath** çok basit bir sınıftır, sadece dahil edilmiş ilişki adını ve bu ilişkinin alt dahil ilişkilerini tutar. Bu yapıyı aşağıdaki gibi görsele dökebiliriz:
 
 ![Include Path](https://image.ibb.co/k1wty5/Include_Path.png)
 ```csharp
 public IQueryable<TOut> ProjectTo<TOut>(IQueryable query, params IncludePath[] includes)
 
-// we included OrderDetails.Product to our mapping.
+// OrderDetails.Product ilişkilerini yansıtmamıza dahil ettik.
 config.ProjectTo<OrderDTO>(query, new IncludePath("OrderDetails", new List<IncludePath> { new IncludePath("Product") }));
 ```
 ***
