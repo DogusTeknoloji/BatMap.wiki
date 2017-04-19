@@ -63,3 +63,13 @@ _projector = config.GetProjector<Order, OrderDTO>(query,
 
 var dtoQuery = query.Select(_projector);
 ```
+
+## Static API
+Mapper static class has only ProjectTo methods from above and they are all extension methods 💯
+```csharp
+public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable query, bool checkIncludes = true)
+
+public static IQueryable<TOut> ProjectTo<TIn, TOut>(this IQueryable<TIn> query, params Expression<Func<TIn, object>>[] includes)
+
+public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable query, params IncludePath[] includes)
+```
