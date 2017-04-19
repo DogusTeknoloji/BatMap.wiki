@@ -37,7 +37,7 @@ config.RegisterMap<Customer, CustomerDTO>((c, mc) => new CustomerDTO {
 ```
 **mc** is **MapContext** object. We can manually map navigation properties (like "Detail") or we can use **MapContext**. When we use **MapContext**, **BatMap** can exclude those navigations from [query projections](./Projection) at runtime.
 
-*i.e. Let's say we have an IQueryable<Customer> and we convert it to IQueryable<CustomerDTO>. **BatMap** checks this query's included navigation properties (by default) and only expands those properties. For this feature to work, we must use **MapContext** methods:*
+*i.e. Let's say we have an IQueryable\<Customer\> and we convert it to IQueryable\<CustomerDTO\>. **BatMap** checks this query's included navigation properties (by default) and only expands those properties. For this feature to work, we must use **MapContext** methods:*
 ```csharp
 var query1 = context.Customers.Include(c => c.Detail);
 var dtoQuery1 = query.ProjectTo<CustomerDTO>(); // Detail will be included
