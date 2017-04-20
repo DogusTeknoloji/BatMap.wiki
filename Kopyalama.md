@@ -48,7 +48,7 @@ var customerDtoDict = config.Map<int, Customer, int, CustomerDTO>(customerDict);
 var customerDtoDict = config.Map<Customer, int, CustomerDTO, int>(customerDict);
 ```
 
-## Static API
+## Statik API
 **Mapper** statik sınıfı yukarıdaki metodların hepsine sahiptir, sadece tek bir farklılıkla.:
 ```csharp
 public static IEnumerable<TOut> Map<TIn, TOut>(this IEnumerable<TIn> source, bool? preserveReferences = null)
