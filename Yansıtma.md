@@ -33,18 +33,18 @@ public IQueryable<TOut> ProjectTo<TOut>(IQueryable query, params IncludePath[] i
 config.ProjectTo<OrderDTO>(query, new IncludePath("OrderDetails", new List<IncludePath> { new IncludePath("Product") }));
 ```
 ***
-* If your query projection code will be called too many times and you're worried that visiting the query with every call will cause a performance loss (probably won't be), we have just the thing. You can create your projection expressions without a query and cache for later use (**BatMap** also uses these methods internally).
+* Eğer sorgu yansıtma kodunuz çok sık çağırılacaksa ve sorguyu ziyaret edip modifiye etmenin bir performans kaybına yol açacağını düşünüyorsanız (büyük ihtimal açmayacaktır), tam ihtiyacınız olan yapıyı da sunuyoruz. Sorgu olmadan da yansıtma ifadesini oluşturup ileride kullanmak için önbelleğe alabilirsiniz (**BatMap**'de arka planda bu metodları kullanıyor).
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(bool includeNavigations = true)
 
-// we cached the projection query in a private static field.
+// yansıtma ifadesini bir statik alana koyuyoruz.
 _projector = config.GetProjector<Order, OrderDTO>(false);
 
-// here how we can use the expression to convert query to dtoQuery.
+// sonra bu ifadeyi yansıtma için kullanabiliyoruz.
 var dtoQuery = query.Select(_projector);
 ```
 ***
-* We get projector with explicitly included navigations using expressions.
+* Yansıtma ifadesinde hangi ilişkilerin bulunmasını istediğimizi söyleyebiliyoruz.
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(params Expression<Func<TIn, object>>[] includes)
 
@@ -53,7 +53,7 @@ _projector = config.GetProjector<Order, OrderDTO>(query, o => o.OrderDetails.Sel
 var dtoQuery = query.Select(_projector);
 ```
 ***
-* We get projector with explicitly included navigations using **IncludePath**s.
+* **IncludePath** kullanarak hangi ilişkileri yansıtma ifademize dahil etmek istediğimizi söyleyebiliyoruz.
 ```csharp
 public Expression<Func<TIn, TOut>> GetProjector<TIn, TOut>(params IncludePath[] includes)
 
@@ -64,8 +64,8 @@ _projector = config.GetProjector<Order, OrderDTO>(query,
 var dtoQuery = query.Select(_projector);
 ```
 
-## Static API
-Mapper static class has only ProjectTo methods from above and they are all extension methods 💯
+## Statik API
+**Mapper** statik sınıfı sadece **ProjectTo** metodlarını içerir, ve bunların hepsi genişletme metodlarıdır 💯
 ```csharp
 public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable query, bool checkIncludes = true)
 
