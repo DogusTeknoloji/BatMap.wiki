@@ -8,6 +8,14 @@ public TOut Map<TIn, TOut>(TIn inObj, bool? preserveReferences = null)
 var customerDto = config.Map<Customer, CustomerDTO>(customer, true);
 ```
 ***
+* Varolan bir hedef nesneye kopyalama yapabiliriz.
+```csharp
+public TOut MapTo<TIn, TOut>(TIn inObj, TOut outObj, bool? preserveReferences = null)
+
+var customerDto = Session.Get<CustomerDto>(customer.Id);
+customerDto = config.Map<Customer, CustomerDTO>(customer, customerDto);
+```
+***
 * **BatMap**'in tip bilgisini *inObj*'den almasını sağlayabiliriz.
 ```csharp
 public TOut Map<TOut>(object inObj, bool? preserveReferences = null)
