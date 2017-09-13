@@ -9,19 +9,17 @@ public IMapDefinition RegisterMap(Type inType, Type outType)
 ```
 Here is how we create a mapping between Customer and CustomerDTO:
 ```csharp
-config.RegisterMap(typeof(Customer), typeof(CustomerDTO), builder =>
-    builder
-        .SkipMember("Address")
-        .MapMember("Phone", "WorkPhone")
+config.RegisterMap(typeof(Customer), typeof(CustomerDTO), 
+    builder => builder.SkipMember("Address").MapMember("Phone", "WorkPhone")
 );
 ```
 ***
-* We can call generic register method and this way we can intercept the code-generation.
+* We can call generic register method and this way we can intercept the code-generation with expressions.
 ```csharp
 public IMapDefinition<TIn, TOut> RegisterMap<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 
-config.RegisterMap<Customer, CustomerDTO>(builder =>
-    builder
+config.RegisterMap<Customer, CustomerDTO>(
+    builder => builder
         .SkipMember(c => c.Address)
         .MapMember(c => c.Phone, (c, mc) => c.WorkPhone)
 );
