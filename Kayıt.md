@@ -14,7 +14,7 @@ config.RegisterMap(typeof(Customer), typeof(CustomerDTO),
 );
 ```
 ***
-* Tip parametreli metodu çağırabiliriz. Böylece oluşturulacak kodu da özelleştirebiliriz.
+* Tip parametreli metodu çağırabiliriz. Böylece oluşturulacak kodu ifadeler ile özelleştirebiliriz.
 ```csharp
 public IMapDefinition<TIn, TOut> RegisterMap<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 
