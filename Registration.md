@@ -3,23 +3,27 @@
 
 *Note 2: All **RegisterMap** methods override existing registrations for same types -if exists.*
 ***
-* We can call non-generic method to register type mappings. We can't intercept code-generation with this method.
+* We can call non-generic method to register type mappings.
 ```csharp
 public IMapDefinition RegisterMap(Type inType, Type outType)
 ```
 Here is how we create a mapping between Customer and CustomerDTO:
 ```csharp
-config.RegisterMap(typeof(Customer), typeof(CustomerDTO));
+config.RegisterMap(typeof(Customer), typeof(CustomerDTO), builder =>
+    builder
+        .SkipMember("Address")
+        .MapMember("Phone", "WorkPhone")
+);
 ```
 ***
 * We can call generic register method and this way we can intercept the code-generation.
 ```csharp
 public IMapDefinition<TIn, TOut> RegisterMap<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 
-config.RegisterMap<Customer, CustomerDTO>(
+config.RegisterMap<Customer, CustomerDTO>(builder =>
     builder
         .SkipMember(c => c.Address)
-        .MapMember(c => c.Phone, (c, mc) => c.WorkPhone);
+        .MapMember(c => c.Phone, (c, mc) => c.WorkPhone)
 );
 ```
 Here, we excluded the "Address" member from mapping and fixed naming problem for "Phone".
