@@ -9,7 +9,9 @@ public IMapDefinition RegisterMap(Type inType, Type outType)
 ```
 Customer ve CustomerDTO için kopyalama tanımını aşağıdaki gibi oluşturabiliriz: 
 ```csharp
-config.RegisterMap(typeof(Customer), typeof(CustomerDTO));
+config.RegisterMap(typeof(Customer), typeof(CustomerDTO), 
+    builder => builder.SkipMember("Address").MapMember("Phone", "WorkPhone")
+);
 ```
 ***
 * Tip parametreli metodu çağırabiliriz. Böylece oluşturulacak kodu da özelleştirebiliriz.
@@ -17,9 +19,9 @@ config.RegisterMap(typeof(Customer), typeof(CustomerDTO));
 public IMapDefinition<TIn, TOut> RegisterMap<TIn, TOut>(Action<MapBuilder<TIn, TOut>> buildAction = null)
 
 config.RegisterMap<Customer, CustomerDTO>(
-    builder
+    builder => builder
         .SkipMember(c => c.Address)
-        .MapMember(c => c.Phone, (c, mc) => c.WorkPhone);
+        .MapMember(c => c.Phone, (c, mc) => c.WorkPhone)
 );
 ```
 İşte "Address" alanını kopyalamadan çıkardık ve "Phone" alanı için isim sorununu giderdik.
