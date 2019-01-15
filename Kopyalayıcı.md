@@ -16,7 +16,7 @@ public MapConfiguration(IExpressionProvider expressionProvider,
 
 * **preserveReferences:** (*varsayılan: false*) Referans koruma için varsayılan ayar. **preserveReferences** çevrimsel bağlılıkları (circular dependencies) aşmak için kullanılır. Tüm Map metodları bu ayara sahiptir, ancak boş geçilebilir, eğer boş geçilirse bu varsayılan değer kullanılır. Aktifi olduğunda biraz farklı bir kopyalama kodu çalışır, yeni bir obje kopyalanacağı zaman öncelikle önbelleğe bakar. Eğer önbellekte yoksa yeni bir örnek oluşturup bunu önbelleğe alır.
 
-* **expressionProvider:** (*varsayılan: ExpressionProvider'ın tekil örneği (instance)*) **IExpressionProvider** arayüzü verilen iki üye için **MemberBindingExpression** üretmekten sorumludur. Kendi  You can inject your own uyarlamanızı ya da **ExpressionProvider** sınıfından türeyen örneğinizi enjekte edebilirsiniz.
+* **expressionProvider:** (*varsayılan: ExpressionProvider'ın örneği (instance)*) **IExpressionProvider** arayüzü verilen iki üye için **MemberBindingExpression** üretmekten sorumludur. Kendi uyarlamanızı ya da **ExpressionProvider** sınıfından türeyen örneğinizi enjekte edebilirsiniz.
 
 ## Mapper - Statik API
 Kolay kullanım için **Mapper** isimli, arka planda bir **MapConfiguration** örneği kullanan statik bir sınıf bulunur.
